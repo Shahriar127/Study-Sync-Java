@@ -1,0 +1,62 @@
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.profile-card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 0;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  text-align: center;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(145deg, #f0f8ff, #ffffff);
+}
+
+.profile-card .avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #007acc;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+}
+
+.profile-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+  color: #222;
+}
+
+.profile-card p {
+  margin: 4px 0;
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.profile-card p:nth-of-type(2) {
+  font-weight: 500;
+}
+
+.profile-card p:last-child {
+  color: #007acc;
+  font-weight: 600;
+}/*# sourceMappingURL=ProfileCard.css.map */
