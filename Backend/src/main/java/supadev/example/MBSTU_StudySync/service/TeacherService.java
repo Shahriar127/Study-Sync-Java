@@ -11,6 +11,7 @@ import supadev.example.MBSTU_StudySync.repo.TeacherRepository;
 @Service
 public class TeacherService {
     private final TeacherRepository teacherRepository;
+    @SuppressWarnings("unused")
     private final S3Service s3Service;
 
     public TeacherService(TeacherRepository teacherRepository, S3Service s3Service) {

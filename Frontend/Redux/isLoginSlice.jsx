@@ -1,7 +1,33 @@
 import { createSlice } from "@reduxjs/toolkit";
-// import { jwt_decode } from 'jwt-decode';
-// import { decodeJwt } from "jose";
-import jwt from "jwt-simple";
+
+const decodeJwtPayload = (token) => {
+  if (!token || typeof token !== "string") {
+    throw new Error("Invalid token");
+  }
+
+  const parts = token.split(".");
+  if (parts.length < 2) {
+    throw new Error("Malformed JWT");
+  }
+
+  const base64Url = parts[1];
+  const base64 = base64Url.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), "=");
+  const decoded = atob(padded);
+
+  try {
+    return JSON.parse(decoded);
+  } catch {
+    // Handle UTF-8 payloads safely if direct parse fails.
+    const utf8 = decodeURIComponent(
+      decoded
+        .split("")
+        .map((char) => `%${`00${char.charCodeAt(0).toString(16)}`.slice(-2)}`)
+        .join("")
+    );
+    return JSON.parse(utf8);
+  }
+};
 
 // Try to initialize auth state from localStorage so the app persists login across reloads
 const getInitialAuth = () => {
@@ -11,7 +37,7 @@ const getInitialAuth = () => {
 
     if (token) {
       try {
-        const user = jwt.decode(token);
+        const user = decodeJwtPayload(token);
         return { token, user };
       } catch (err) {
         // invalid token in storage -> remove it
@@ -48,7 +74,7 @@ const isLoginSlice = createSlice({
         // payload is a raw token string
         try {
           state.token = payload;
-          state.user = jwt.decode(payload);
+          state.user = decodeJwtPayload(payload);
           localStorage.setItem("token", payload);
           localStorage.removeItem("userData");
         } catch (error) {
@@ -76,7 +102,7 @@ const isLoginSlice = createSlice({
         } else if (payload.token) {
           try {
             state.token = payload.token;
-            state.user = jwt.decode(payload.token);
+            state.user = decodeJwtPayload(payload.token);
             localStorage.setItem("token", payload.token);
             localStorage.removeItem("userData");
           } catch (err) {
@@ -107,7 +133,7 @@ const isLoginSlice = createSlice({
       if (token) {
         try {
           state.token = token;
-          state.user = jwt.decode(token);
+          state.user = decodeJwtPayload(token);
         } catch (error) {
           console.error("Failed to decode token:", error);
           state.token = "";

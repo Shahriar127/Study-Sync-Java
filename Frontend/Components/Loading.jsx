@@ -1,5 +1,5 @@
 import Lottie from "lottie-react";
-import loadingAnimation from "../public/Animation/Loading Files.json";
+import loadingAnimation from "../src/Animation/Loading Files.json";
 
 const Loading = () => {
   return (

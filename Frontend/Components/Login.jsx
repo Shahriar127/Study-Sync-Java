@@ -18,10 +18,9 @@ const Login = () => {
   useEffect(() => {
     if (token) {
       dispatch(load());
-      if(user.role !== 0 ){
+      if (user?.role !== 0) {
         navigate("/app/dashboard");
-      }
-      else{
+      } else {
         navigate("/app/courses");
       }
     }
@@ -37,25 +36,32 @@ const Login = () => {
   const loginMutation = useMutation({
     mutationFn: loginApi,
     onSuccess: (data) => {
-      if (data.success) {
-        if (data.token && data.userData) {
-          dispatch(loginAction({ token: data.token, userData: data.userData }));
-        } else if (data.token) {
-          dispatch(loginAction(data.token));
-          navigate("/app/dashboard");
-        } else if (data.userData) {
-          dispatch(loginAction(data.userData));
-          navigate("/app/courses");
-        }
-        alert("Login successful!");
-        
-      } else {
+      if (!data.success) {
         alert(data.message || "Invalid credentials");
+        return;
       }
+
+      const role = data?.userData?.role ?? data?.role;
+      dispatch(
+        loginAction({
+          token: data?.token || "",
+          userData: data?.userData || { email: data?.email, role },
+        })
+      );
+
+      if (role === 0) {
+        navigate("/app/courses");
+      } else {
+        navigate("/app/dashboard");
+      }
+
+      alert("Login successful!");
     },
     onError: (error) => {
       console.error("Login failed:", error);
-      alert("Something went wrong, please try again.");
+      const serverMessage = error?.response?.data?.message;
+      const fallbackMessage = error?.message || "Something went wrong, please try again.";
+      alert(serverMessage || fallbackMessage);
     },
   });
 

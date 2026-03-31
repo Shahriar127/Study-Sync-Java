@@ -81,7 +81,9 @@ public class JwtUtil {
     public Map<String, Object> extractUserData(String token) {
         Object userData = extractAllClaims(token).get("userData");
         if (userData instanceof Map) {
-            return (Map<String, Object>) userData;
+            @SuppressWarnings("unchecked")
+            Map<String, Object> result = (Map<String, Object>) userData;
+            return result;
         }
         return null;
     }

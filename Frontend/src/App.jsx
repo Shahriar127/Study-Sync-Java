@@ -1,6 +1,8 @@
 import { AcademicCapIcon } from "@heroicons/react/24/outline";
 import { Outlet, useLocation } from "react-router-dom";
 import Sidebar from "./SideBar";
+import NotificationToast from "../Components/NotificationToast";
+import NotificationBell from "../Components/NotificationBell";
 
 function App() {
   const location = useLocation();
@@ -22,7 +24,9 @@ function App() {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-50">
+    <>
+      <NotificationToast />
+      <div className="flex h-screen overflow-hidden bg-gradient-to-br from-gray-50 via-white to-gray-50">
       {/* Sidebar - Fixed on desktop, drawer on mobile */}
       <Sidebar />
 
@@ -49,7 +53,8 @@ function App() {
               </p>
             </div>
           </div>
-          <div className="flex items-center">
+          <div className="flex items-center gap-3">
+            <NotificationBell />
             <div className="h-10 w-10 sm:h-11 sm:w-11 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center border-2 border-white/30 flex-shrink-0">
               <span className="text-white text-sm sm:text-base font-bold">
                 {getPageTitle().charAt(0)}
@@ -82,6 +87,7 @@ function App() {
         </div>
       </main>
     </div>
+    </>
   );
 }
 

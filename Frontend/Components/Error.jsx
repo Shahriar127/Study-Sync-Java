@@ -1,5 +1,5 @@
 import Lottie from "lottie-react";
-import Error404 from "../public/Animation/Error 404.json";
+import Error404 from "../src/Animation/Error 404.json";
 
 const Error = () => {
   return (

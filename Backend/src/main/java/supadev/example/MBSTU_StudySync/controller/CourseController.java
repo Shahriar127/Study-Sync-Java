@@ -6,7 +6,6 @@ import org.springframework.web.bind.annotation.*;
 import supadev.example.MBSTU_StudySync.model.Course;
 import supadev.example.MBSTU_StudySync.service.CourseService;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/courses")

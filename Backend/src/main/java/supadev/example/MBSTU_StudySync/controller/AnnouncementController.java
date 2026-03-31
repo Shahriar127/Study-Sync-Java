@@ -1,7 +1,6 @@
 package supadev.example.MBSTU_StudySync.controller;
 
 import supadev.example.MBSTU_StudySync.model.Announcement;
-import supadev.example.MBSTU_StudySync.model.Assignment;
 import supadev.example.MBSTU_StudySync.service.AnnouncementService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
