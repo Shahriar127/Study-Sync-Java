@@ -1,0 +1,11 @@
+.on-hover {
+  position: relative;
+  background-color: transparent;
+}
+.on-hover::before {
+  content: "";
+  position: absolute;
+  background-color: rgba(128, 128, 128, 0.1);
+  width: 100px;
+  height: 10px;
+}/*# sourceMappingURL=Courses.module.css.map */

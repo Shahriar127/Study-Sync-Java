@@ -1,0 +1,8 @@
+.vscode/
+.idea/
+*.iml
+
+.env
+*.local
+
+/node_modules/

@@ -1,0 +1,16 @@
+.card-effect {
+    /* background:; */
+    padding: 30px;
+    border-radius: 10px;
+    height: max-content;
+    width: max-content;
+    box-shadow: 10px 10px 20px #babecc,
+        -10px -10px 20px #ffffff;
+}
+
+
+.user-placeholder::placeholder {
+    color: rgb(77, 74, 74);
+    padding-left: 10px;
+}
+

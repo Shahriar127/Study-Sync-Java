@@ -1,0 +1,20 @@
+.card-effect {
+  /* background:; */
+  padding: 30px;
+  border-radius: 10px;
+  height: -moz-max-content;
+  height: max-content;
+  width: -moz-max-content;
+  width: max-content;
+  box-shadow: 10px 10px 20px #babecc, -10px -10px 20px #ffffff;
+}
+
+.user-placeholder::-moz-placeholder {
+  color: rgb(77, 74, 74);
+  padding-left: 10px;
+}
+
+.user-placeholder::placeholder {
+  color: rgb(77, 74, 74);
+  padding-left: 10px;
+}/*# sourceMappingURL=Login.module.css.map */
