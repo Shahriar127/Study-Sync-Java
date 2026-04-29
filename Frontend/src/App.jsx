@@ -20,6 +20,7 @@ function App() {
     if (path.includes("/questions")) return "Questions";
     if (path.includes("/notes")) return "Notes";
     if (path.includes("/faq")) return "FAQ";
+    if (path.includes("/ai-tutor")) return "AI Tutor";
     return "MBSTU StudySync";
   };
 
