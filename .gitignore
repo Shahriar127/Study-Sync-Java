@@ -1,0 +1,20 @@
+# IDE
+.idea/
+.vscode/
+
+# Java / Maven
+**/target/
+**/build/
+**/.gradle/
+
+# Frontend
+**/node_modules/
+**/dist/
+**/.vite/
+
+# Temporary upgrade artifacts
+**/.github/java-upgrade/
+
+# OS files
+.DS_Store
+Thumbs.db
