@@ -14,6 +14,7 @@ import NewAssignment from "../../Components/NewAssignment";
 import View from "../../Components/View";
 import App from "../App";
 import AdminPanel from "../Pages/AdminPanel";
+import AiTutor from "../Pages/AiTutor";
 import Announcements from "../Pages/Announcements";
 import Assignment from "../Pages/Assignment";
 import Calenders from "../Pages/Calender";
@@ -45,6 +46,7 @@ const router = createBrowserRouter(
         <Route path="ebook" element={<EBook />} />
         <Route path="routine" element={<Routine />} />
         <Route path="questions" element={<Questions />} />
+        <Route path="ai-tutor" element={<AiTutor />} />
         <Route path="notes" element={<Notes />} />
         <Route path="search" element={<SmartSearch />} />
         <Route path="profile" element={<Profile />} />

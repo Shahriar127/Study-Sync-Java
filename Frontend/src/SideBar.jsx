@@ -8,6 +8,7 @@ import {
   Bars3Icon,
   BookOpenIcon,
   CalendarDaysIcon,
+  ChatBubbleLeftRightIcon,
   ClockIcon,
   Cog6ToothIcon,
   DocumentTextIcon,
@@ -39,6 +40,12 @@ const Sidebar = () => {
       name: "Smart Search",
       icon: <MagnifyingGlassIcon />,
       path: "/app/search",
+      show: true,
+    },
+    {
+      name: "AI Tutor",
+      icon: <ChatBubbleLeftRightIcon />,
+      path: "/app/ai-tutor",
       show: true,
     },
     {
